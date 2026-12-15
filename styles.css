@@ -129,7 +129,8 @@ nav ul li a {
 
 #feature,
 #service,
-#testimonial {
+#testimonial,
+#offers {
     width: 100%;
     padding: 70px 0;
 }
@@ -386,6 +387,135 @@ hr {
 @media screen and (max-width: 770px) {
     .testimonial-col {
         flex-basis: 100%;
+    }
+}
+
+/*offers*/
+#offers {
+    background: var(--turqoise);
+    color: #fff;
+    padding: 90px 20px 70px;
+    overflow-x: hidden;
+}
+
+#offers .title-text {
+    text-align: center;
+}
+
+#offers .title-text p {
+    color: #000;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.card {
+    position: relative;
+    background: #fff;
+    color: #000;
+    padding: 36px 28px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+    box-sizing: border-box;
+    margin: 30px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+}
+
+.carrd:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 36px rgba(0, 0, 0, 0.2);
+}
+
+.card:nth-of-type(2) {
+    border: 2px #000 solid;
+    transform: scale(1.03);
+}
+
+.card:nth-of-type(2):hover {
+    transform: scale(1.03) translateY(-6px);
+}
+
+.card:nth-of-type(2)::before {
+    content: "MOST POPULAR";
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #111;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.card hr {
+    background: var(--turqoise);
+    width: 80%;
+    margin: 10px;
+}
+
+.feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px;
+    width: 100%;
+    display: grid;
+    gap: 12px;
+    text-align: left;
+}
+
+.card-btn {
+    margin-top: auto;
+    display: inline-block;
+    width: 100%;
+    padding: 12px 20px;
+    background: var(--turqoise);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition: opacity 0.2s ease;
+    border: none;
+}
+
+.card:nth-of-type(2) .card-btn {
+    background: #111;
+}
+
+.card .card-btn:hover {
+    opacity: 0.9;
+}
+
+@media (max-width: 770px) {
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+    .card.popular {
+        transform: none;
     }
 }
 
